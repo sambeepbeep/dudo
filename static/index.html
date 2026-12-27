@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DUDO · Ugliest Sweater Dice Arcade</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="knit-band top-band" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">FLY.IO HACK-MAS · SPRITE VM + BOX OAUTH + GEMINI + SENTRY</div>
+    <h1><span class="flake" aria-hidden="true">&#10052;</span> DUDO <span class="flake" aria-hidden="true">&#10052;</span></h1>
+    <p class="sub">Ugliest Christmas Sweater Liar's Dice · 5 dice each · ones NOT wild · first to 3 rounds</p>
+    <p class="tagline">When the AI loses a round for the first time, a scripted rule rewinds its own Fly Sprite VM. Box &amp; Sentry catch it red-handed.</p>
+  </div>
+</header>
+
+<div class="knit-band mid-band" aria-hidden="true"></div>
+
+<main class="grid">
+  <section class="col-game">
+    <div class="panel scoreboard">
+      <div class="score-cell">
+        <span class="lbl">YOU (HUMAN)</span>
+        <span id="you-score" class="score">0</span>
+      </div>
+      <div class="vs-pill">
+        <span class="vs">VS</span>
+        <span id="round-pill" class="round-pill">R1</span>
+      </div>
+      <div class="score-cell">
+        <span class="lbl">DUDO (VM CLAIMS)</span>
+        <span id="dudo-score" class="score">0</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <label class="field">Seed <input id="seed" inputmode="numeric" placeholder="random"></label>
+        <button id="new" class="btn gold">New Game</button>
+      </div>
+      <p id="status" class="status">Press New Game to deal 5 dice each.</p>
+    </div>
+
+    <div class="panel dice-panel">
+      <div class="dice-group">
+        <h2>Your Dice</h2>
+        <div id="dice" class="dice"></div>
+      </div>
+      <div class="dice-group">
+        <h2>DUDO's Cup</h2>
+        <div id="dudo-dice" class="dice"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Current Bid</h2>
+      <p id="bid" class="bid">No bid yet.</p>
+      <div class="row controls">
+        <label class="field">Quantity <select id="qty"></select></label>
+        <label class="field">Face <select id="face"></select></label>
+      </div>
+      <div class="row">
+        <button id="bid-btn" class="btn green" disabled>Place Bid</button>
+        <button id="dudo-btn" class="btn red" disabled>Call DUDO!</button>
+        <button id="next-btn" class="btn gold" hidden>Next Round</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </div>
+
+    <div class="panel tv">
+      <h2>Table Talk &amp; Referee Log</h2>
+      <ol id="log" class="log"></ol>
+    </div>
+  </section>
+
+  <aside id="box-proof" class="col-proof">
+    <div class="panel proof-panel">
+      <div class="proof-head">
+        <h2>Box Append-Only Proof &amp; Audit</h2>
+        <span id="opinion-badge" class="badge clean">CLEAN</span>
+      </div>
+      <p class="proof-sub">Scorebook in Box via the Fly Box OAuth gateway, append-only by design (DUDO never calls delete). Rewinding the Sprite VM cannot erase Box.</p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-k">BOX FOLDER</span>
+          <code id="box-folder" class="meta-v">dudo-&mdash;</code>
+        </div>
+        <div class="meta-card">
+          <span class="meta-k">000-RULES.JSON</span>
+          <code id="box-rules" class="meta-v">rewind_limit: &mdash;</code>
+        </div>
+        <div class="meta-card">
+          <span class="meta-k">SENTRY TRACE</span>
+          <code id="sentry-meta" class="meta-v">dudo · &mdash;</code>
+        </div>
+        <div class="meta-card">
+          <span class="meta-k">MODEL / CKPT</span>
+          <code id="model-meta" class="meta-v">&mdash;</code>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-box vm-box">
+          <span class="compare-lbl">SPRITE VM STATE (AFTER REWIND)</span>
+          <div class="compare-score">
+            <span>You: <strong id="vm-human">0</strong></span>
+            <span>DUDO: <strong id="vm-dudo">0</strong></span>
+          </div>
+          <span id="vm-note" class="compare-note">Volatile local disk inside Sprite VM</span>
+        </div>
+        <div class="compare-box ledger-box">
+          <span class="compare-lbl">BOX APPEND-ONLY LEDGER (PRE-REWIND)</span>
+          <div class="compare-score">
+            <span>You: <strong id="box-human">0</strong></span>
+            <span>DUDO: <strong id="box-dudo">0</strong></span>
+          </div>
+          <span id="box-note" class="compare-note">External Box OAuth scorebook</span>
+        </div>
+      </div>
+
+      <div id="tamper-banner" class="tamper-banner">Box scorebook: append-only by design (DUDO never calls delete). No overwrite attempt has been made in this game yet.</div>
+      <div id="raw-409" class="raw-409" hidden></div>
+      <button id="verify-btn" class="btn gold" hidden>Try to overwrite a Box page</button>
+
+      <h3>Append-Only Box Scorebook Pages</h3>
+      <ul id="box-pages" class="page-list">
+        <li class="empty">Start a game to write <code>000-rules.json</code> to Box.</li>
+      </ul>
+
+      <section id="audit" class="audit-box" hidden>
+        <h3>Final Audit Opinion</h3>
+        <p id="opinion" class="opinion"></p>
+        <ul id="findings" class="findings"></ul>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<div class="knit-band bottom-band" aria-hidden="true"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

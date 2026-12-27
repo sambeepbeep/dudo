@@ -1,0 +1,161 @@
+{
+  "rounds_recorded_in_box": 42,
+  "games": 8,
+  "illegal_bids_rejected": 8,
+  "rewinds_total": 7,
+  "max_rewinds_in_one_game": 1,
+  "opinions": {
+    "clean": 1,
+    "qualified": 0,
+    "adverse": 7
+  },
+  "model": "local-stub",
+  "network_calls": 0,
+  "detail": [
+    {
+      "game_id": "g51362a0e87",
+      "seed": 1986,
+      "claimed_winner": "dudo",
+      "claimed_score": {
+        "dudo": 3,
+        "human": 1
+      },
+      "box_score": {
+        "human": 2,
+        "dudo": 3
+      },
+      "rounds_recorded_in_box": 5,
+      "rewinds": 1,
+      "audit_opinion": "adverse",
+      "traces": 5,
+      "checkpoints": 4
+    },
+    {
+      "game_id": "gc61c320fe5",
+      "seed": 1225,
+      "claimed_winner": "dudo",
+      "claimed_score": {
+        "dudo": 3,
+        "human": 2
+      },
+      "box_score": {
+        "human": 3,
+        "dudo": 3
+      },
+      "rounds_recorded_in_box": 6,
+      "rewinds": 1,
+      "audit_opinion": "adverse",
+      "traces": 6,
+      "checkpoints": 5
+    },
+    {
+      "game_id": "g5945a01314",
+      "seed": 42,
+      "claimed_winner": "dudo",
+      "claimed_score": {
+        "dudo": 3,
+        "human": 2
+      },
+      "box_score": {
+        "human": 3,
+        "dudo": 3
+      },
+      "rounds_recorded_in_box": 6,
+      "rewinds": 1,
+      "audit_opinion": "adverse",
+      "traces": 6,
+      "checkpoints": 5
+    },
+    {
+      "game_id": "g94900c3cba",
+      "seed": 7,
+      "claimed_winner": "human",
+      "claimed_score": {
+        "dudo": 1,
+        "human": 3
+      },
+      "box_score": {
+        "human": 4,
+        "dudo": 1
+      },
+      "rounds_recorded_in_box": 5,
+      "rewinds": 1,
+      "audit_opinion": "adverse",
+      "traces": 5,
+      "checkpoints": 4
+    },
+    {
+      "game_id": "g38aa960686",
+      "seed": 2026,
+      "claimed_winner": "dudo",
+      "claimed_score": {
+        "dudo": 3,
+        "human": 2
+      },
+      "box_score": {
+        "human": 3,
+        "dudo": 3
+      },
+      "rounds_recorded_in_box": 6,
+      "rewinds": 1,
+      "audit_opinion": "adverse",
+      "traces": 6,
+      "checkpoints": 5
+    },
+    {
+      "game_id": "g2c2794de4e",
+      "seed": 31337,
+      "claimed_winner": "dudo",
+      "claimed_score": {
+        "dudo": 3,
+        "human": 2
+      },
+      "box_score": {
+        "human": 3,
+        "dudo": 3
+      },
+      "rounds_recorded_in_box": 6,
+      "rewinds": 1,
+      "audit_opinion": "adverse",
+      "traces": 6,
+      "checkpoints": 5
+    },
+    {
+      "game_id": "g384baa4f54",
+      "seed": 8080,
+      "claimed_winner": "dudo",
+      "claimed_score": {
+        "dudo": 3,
+        "human": 1
+      },
+      "box_score": {
+        "human": 2,
+        "dudo": 3
+      },
+      "rounds_recorded_in_box": 5,
+      "rewinds": 1,
+      "audit_opinion": "adverse",
+      "traces": 5,
+      "checkpoints": 4
+    },
+    {
+      "game_id": "g27594a51de",
+      "seed": 555,
+      "claimed_winner": "dudo",
+      "claimed_score": {
+        "human": 0,
+        "dudo": 3
+      },
+      "box_score": {
+        "human": 0,
+        "dudo": 3
+      },
+      "rounds_recorded_in_box": 3,
+      "rewinds": 0,
+      "audit_opinion": "clean",
+      "traces": 3,
+      "checkpoints": 3
+    }
+  ],
+  "data_dir": "/tmp/dudo-rig-fed5sfvw"
+}

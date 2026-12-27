@@ -1,0 +1,2 @@
+# sentry-sdk 3.x rejects the send_default_pii option, so stay on 2.x.
+sentry-sdk>=2.0,<3
